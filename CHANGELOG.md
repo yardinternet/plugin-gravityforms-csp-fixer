@@ -1,5 +1,31 @@
 # Changelog
 
+## NEXT -
+
+- Fix: only convert real inline event handler and style attributes in Gravity Forms HTML, parsed with the HTML API, so kses-safe text can no longer become an inline script
+- Fix: escape class and tag names in the selectors that `moveInlineStyles` writes to the inline stylesheet, so `</style>` can't break out
+
+## 0.1.4 - Nov 5, 2026
+
+- Fix: restore column widths by mirroring core flex-basis selectors
+- Fix: build css to its own output dir so the js build can't remove it
+- Chore: add composer.lock diff GitHub workflow
+
+## 0.1.3 - Feb 18, 2026
+
+- Fix: remove `!important` from block inline styles
+
+## 0.1.2 - Feb 2, 2026
+
+- Fix: append script tags within the `<form>` element so AJAX refreshes the HTML with the new scripts
+- Chore: composer update and remove repo config
+
+## 0.1.1 - Dec 12, 2025
+
+- Fix: use document event delegation rather than querySelector for handler sharing
+- Chore: add LICENSE and CODEOWNERS
+- Chore: bump symfony/process from 5.4.28 to 5.4.47
+
 ## 0.1.0
 
 - Chore: update moxie to latest wp variant
@@ -49,4 +75,3 @@
 ## 0.0.1 - Aug 30, 2023
 
 - Init: plugin.
-  
