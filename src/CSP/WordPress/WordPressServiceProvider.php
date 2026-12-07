@@ -61,10 +61,12 @@ class WordPressServiceProvider extends ServiceProvider
                 $classes = iterator_to_array($htmlProcessor->class_list());
                 $classes[] = $cspClass;
 
+                // Class and tag names come decoded from the HTML and end up in an inline <style> element,
+                // so every part of the selector is escaped as a CSS identifier (e.g. `</style>` can't escape).
                 $selector = sprintf(
                     '%s.%s',
-                    strtolower(implode(' ', $htmlProcessor->get_breadcrumbs())),
-                    implode('.', $classes),
+                    implode(' ', array_map(fn (string $tag): string => $this->escapeCssIdentifier(strtolower($tag)), $htmlProcessor->get_breadcrumbs())),
+                    implode('.', array_map([$this, 'escapeCssIdentifier'], $classes)),
                 );
                 $cssRules[] = [
                     'selector' => $selector,
@@ -87,5 +89,51 @@ class WordPressServiceProvider extends ServiceProvider
         }
 
         return $htmlProcessor->get_updated_html();
+    }
+
+    /**
+     * Escapes a string for use as a CSS identifier, following CSS.escape() in the browser.
+     * Every ASCII character outside [a-zA-Z0-9_-] is written as a hex escape, so the result can
+     * never contain characters such as `<`, `>`, `{`, `}`, `;` or quotes. Non-ASCII is kept as is.
+	 *
+	 * @since NEXT
+     */
+    private function escapeCssIdentifier(string $identifier): string
+    {
+        $chars = preg_split('//u', $identifier, -1, PREG_SPLIT_NO_EMPTY);
+
+        // Invalid UTF-8: escape byte by byte so nothing can slip through unescaped.
+        if (false === $chars) {
+            $chars = str_split($identifier);
+        }
+
+        $escaped = '';
+        $length = count($chars);
+
+        foreach ($chars as $i => $char) {
+            $codePoint = 1 === strlen($char) ? ord($char) : null;
+
+            if (null === $codePoint) {
+                $escaped .= $char; // Multi-byte UTF-8 (U+0080 and up) is a valid identifier character.
+                continue;
+            }
+
+            $isDigit = $codePoint >= 0x30 && $codePoint <= 0x39;
+
+            $mustEscape = 1 !== preg_match('/^[a-zA-Z0-9_-]$/', $char)
+                || (0 === $i && $isDigit)
+                || (1 === $i && $isDigit && '-' === $chars[0])
+                || (0 === $i && '-' === $char && 1 === $length);
+
+            if (0 === $codePoint) {
+                $escaped .= "\u{FFFD}";
+            } elseif ($mustEscape) {
+                $escaped .= sprintf('\\%x ', $codePoint);
+            } else {
+                $escaped .= $char;
+            }
+        }
+
+        return $escaped;
     }
 }
