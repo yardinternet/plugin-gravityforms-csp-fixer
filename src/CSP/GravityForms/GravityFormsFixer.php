@@ -36,6 +36,7 @@ class GravityFormsFixer
                 }
 
                 // Never allow the handler to break out of the generated script element.
+                // The attribute is left in place, so a strict CSP blocks it instead of a nonce making it executable.
                 if (1 === preg_match('/<\/script|<!--/i', $handlerCode)) {
                     continue;
                 }
