@@ -1,6 +1,6 @@
 # Changelog
 
-## NEXT -
+## 0.1.5 - Dec 10, 2026
 
 - Fix: only convert real inline event handler and style attributes in Gravity Forms HTML, parsed with the HTML API, so kses-safe text can no longer become an inline script
 - Fix: escape class and tag names in the selectors that `moveInlineStyles` writes to the inline stylesheet, so `</style>` can't break out

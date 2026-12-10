@@ -96,7 +96,7 @@ class WordPressServiceProvider extends ServiceProvider
      * Every ASCII character outside [a-zA-Z0-9_-] is written as a hex escape, so the result can
      * never contain characters such as `<`, `>`, `{`, `}`, `;` or quotes. Non-ASCII is kept as is.
 	 *
-	 * @since NEXT
+	 * @since 0.1.5
      */
     private function escapeCssIdentifier(string $identifier): string
     {
