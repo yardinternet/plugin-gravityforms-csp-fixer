@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - Dec 11, 2026
+
+- Chore: declare Gravity Forms in the `Requires Plugins` plugin header
+
 ## 0.1.5 - Dec 10, 2026
 
 - Fix: only convert real inline event handler and style attributes in Gravity Forms HTML, parsed with the HTML API, so kses-safe text can no longer become an inline script
