@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - Dec 11, 2026
+## 0.2.0 - Dec 16, 2026
 
 - Chore: declare Gravity Forms in the `Requires Plugins` plugin header
 
